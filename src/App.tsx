@@ -65,10 +65,12 @@ export default function App() {
     if (!canvas || !properties) return 
     const ctx = canvas.getContext("2d")
     if (!ctx) return
-
-    ctx.imageSmoothingEnabled = false
+    
     canvas.width = img.width * properties.scale
     canvas.height = img.height * properties.scale
+
+    ctx.filter = `brightness(${properties.brightness}%) contrast(${properties.contrast}%)`
+    ctx.imageSmoothingEnabled = false
 
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
     
@@ -78,7 +80,7 @@ export default function App() {
     const out = img2emoji(data, properties.palette, canvas.width)
     adjustFontSize()
     setOutput(out)
-  }, [img, properties?.scale, properties?.palette, dispatch])
+  }, [img, properties?.scale, properties?.palette, properties?.brightness, properties?.contrast, dispatch])
 
   return (
       <div className="grid grid-rows-2 md:grid-rows-1 md:grid-cols-[1fr_2fr] gap-3 min-h-screen max-w-screen bg-bg text-text font-nunito">

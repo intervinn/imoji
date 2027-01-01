@@ -85,6 +85,30 @@ export default function Properties() {
                 </button>
             </div>
             <span>scale: {properties?.scale}</span>
+
+            <input type="range" min={0} max={500} step={10}
+                value={properties?.brightness}
+                onChange={(e) => {
+                    if (!dispatch) return
+                    dispatch({
+                        key: "brightness",
+                        value: Number(e.target.value)
+                    })
+                }}
+            />
+            <span>brightness: {properties?.brightness}</span>
+
+            <input type="range" min={0} max={500} step={10}
+                value={properties?.contrast}
+                onChange={(e) => {
+                    if (!dispatch) return
+                    dispatch({
+                        key: "contrast",
+                        value: Number(e.target.value)
+                    })
+                }}
+            />
+            <span>contrast: {properties?.contrast}</span>
             
             <span className="mt-3 text-xl font-bold">custom palette</span>
             <div className="w-full flex flex-row">
